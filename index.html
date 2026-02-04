@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tasha, Be My Valentine 💖</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        background: radial-gradient(
+          circle at top left,
+          #ffb3c6,
+          #ffe5ec,
+          #fff0f5
+        );
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+        cursor: none;
+      }
+
+      /* floating hearts & sparkles */
+      .float {
+        position: absolute;
+        bottom: -20px;
+        pointer-events: none;
+        animation: rise linear forwards;
+      }
+      @keyframes rise {
+        to {
+          transform: translateY(-120vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* card */
+      .card {
+        background: #fff;
+        padding: 25px 30px;
+        border-radius: 25px;
+        width: 85%;
+        max-width: 480px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(255, 77, 109, 0.4),
+          0 0 35px rgba(255, 182, 193, 0.6);
+        animation: pop 1s ease;
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      h1 {
+        font-family: "Pacifico", cursive;
+        color: #ff4d6d;
+        font-size: clamp(2rem, 5vw, 2.5rem);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        50% {
+          transform: scale(1.08);
+        }
+      }
+
+      .stickers {
+        font-size: 3rem;
+        animation: wiggle 1.3s infinite;
+      }
+      @keyframes wiggle {
+        25% {
+          transform: rotate(6deg);
+        }
+        75% {
+          transform: rotate(-6deg);
+        }
+      }
+
+      p {
+        margin: 12px 0;
+        color: #555;
+        font-size: 1rem;
+      }
+      .hug {
+        font-size: 2.5rem;
+        animation: hug 1.5s infinite;
+      }
+      @keyframes hug {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.15);
+        }
+      }
+
+      .buttons {
+        margin-top: 20px;
+        position: relative;
+        height: 55px;
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+      }
+      button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      #yesBtn {
+        background: #ff4d6d;
+        color: white;
+        box-shadow: 0 0 18px rgba(255, 77, 109, 0.6);
+        animation: glow 1.5s infinite;
+      }
+      @keyframes glow {
+        50% {
+          box-shadow: 0 0 30px rgba(255, 77, 109, 1);
+        }
+      }
+      #noBtn {
+        background: #eee;
+        position: relative;
+      }
+
+      /* tease text */
+      #tease {
+        font-size: 1rem;
+        margin-top: 8px;
+        color: #ff4d6d;
+        font-weight: 600;
+        animation: teasePop 0.5s ease;
+      }
+      @keyframes teasePop {
+        from {
+          transform: scale(0.9);
+          opacity: 0.5;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* love meter */
+      .love-meter {
+        width: 100%;
+        height: 12px;
+        background: #ffe5ec;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+      .love-fill {
+        height: 100%;
+        width: 20%;
+        background: linear-gradient(90deg, #ff4d6d, #ff8fab);
+        transition: width 0.3s;
+      }
+
+      /* confetti */
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        top: -10px;
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+        }
+      }
+
+      .cursor-heart {
+        position: fixed;
+        pointer-events: none;
+        animation: fadeUp 1s forwards;
+      }
+      @keyframes fadeUp {
+        to {
+          transform: translateY(-20px) scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      .cat {
+        position: fixed;
+        font-size: 2.5rem;
+        animation: wiggle 2s infinite;
+        cursor: pointer;
+      }
+
+      .pop-love {
+        position: fixed;
+        font-size: 1rem;
+        background: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        animation: popLove 3s forwards;
+        font-weight: 600;
+        color: #ff4d6d;
+        box-shadow: 0 0 10px #ff4d6d50;
+      }
+      @keyframes popLove {
+        0% {
+          opacity: 0;
+          transform: scale(0.5);
+        }
+        20% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+      }
+
+      .yes-card {
+        background: linear-gradient(135deg, #ffe5ec, #ffb3c6);
+        width: 80%;
+        max-width: 500px;
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 20px 60px rgba(255, 77, 109, 0.5),
+          0 0 40px rgba(255, 182, 193, 0.7);
+        text-align: center;
+        animation: pop 1s ease;
+      }
+      .yes-card h1 {
+        font-size: clamp(2rem, 5vw, 2.5rem);
+      }
+      .yes-card p {
+        font-size: 1.2rem;
+        margin-top: 10px;
+        color: #ff2e6c;
+        font-weight: 600;
+      }
+
+      /* interactive YES area */
+      #yesScreen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: radial-gradient(circle, #ffe5ec, #fff0f5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-direction: column;
+      }
+    </style>
+  </head>
+  <body>
+    <audio id="music" loop>
+      <source
+        src="https://cdn.pixabay.com/audio/2022/03/15/audio_1b4c7d9a65.mp3"
+      />
+    </audio>
+
+    <audio id="kiss">
+      <source
+        src="https://cdn.pixabay.com/audio/2022/02/23/audio_1c6d5e7a8c.mp3"
+      />
+    </audio>
+
+    <div class="cat" style="left: 10px; bottom: 20px">🐱💖</div>
+    <div class="cat" style="right: 10px; bottom: 20px">🐱✨</div>
+
+    <div class="card" id="card">
+      <div class="stickers">🧸💖✨</div>
+      <h1>My Beautiful Princess Tasha 😘</h1>
+      <p>You make my heart go <b>dum dum dum</b> 🥹💓</p>
+      <p>Will you be my <b>Valentine?</b> 🌹</p>
+
+      <div class="hug">🤗💞🤗</div>
+
+      <div class="buttons">
+        <button id="yesBtn">YES 💕</button>
+        <button id="noBtn">No 😭</button>
+      </div>
+
+      <p id="tease">Choose wisely 😌</p>
+
+      <div class="love-meter">
+        <div class="love-fill" id="loveFill"></div>
+      </div>
+    </div>
+
+    <script>
+      // start music
+      document.body.addEventListener(
+        "click",
+        () => {
+          document.getElementById("music").play();
+        },
+        { once: true }
+      );
+
+      // floating hearts
+      setInterval(() => {
+        const f = document.createElement("div");
+        f.className = "float";
+        f.textContent = Math.random() > 0.5 ? "💖" : "✨";
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.fontSize = Math.random() * 25 + 18 + "px";
+        f.style.animationDuration = Math.random() * 2 + 3 + "s";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 7000);
+      }, 200);
+
+      // cursor hearts
+      document.addEventListener("mousemove", (e) => {
+        for (let i = 0; i < 2; i++) {
+          const h = document.createElement("div");
+          h.className = "cursor-heart";
+          h.textContent = Math.random() > 0.5 ? "💗" : "💘";
+          h.style.left = e.clientX + Math.random() * 10 - 5 + "px";
+          h.style.top = e.clientY + Math.random() * 10 - 5 + "px";
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 1000);
+        }
+      });
+
+      // no button chaos
+      const noBtn = document.getElementById("noBtn");
+      const tease = document.getElementById("tease");
+      let noScale = 1;
+      function dodgeNo() {
+        const messages = [
+          "hey Tasha that hurts 🥺💔",
+          "why you like this 😭",
+          "lie detector says YES 😌",
+          "don’t break my heart pls 🥹",
+          "Tasha, you can’t resist 😘",
+        ];
+        tease.textContent =
+          messages[Math.floor(Math.random() * messages.length)];
+        noScale -= 0.08;
+        noBtn.style.transform = `scale(${Math.max(noScale, 0.35)})`;
+        const p = noBtn.parentElement;
+        noBtn.style.left =
+          Math.random() * (p.clientWidth - noBtn.offsetWidth) + "px";
+        noBtn.style.top =
+          Math.random() * (p.clientHeight - noBtn.offsetHeight) + "px";
+      }
+      noBtn.addEventListener("mouseenter", dodgeNo);
+      noBtn.addEventListener("touchstart", dodgeNo);
+
+      // yes button love meter
+      const yesBtn = document.getElementById("yesBtn");
+      const loveFill = document.getElementById("loveFill");
+      let yesHover = 0;
+      function growLove() {
+        yesHover++;
+        loveFill.style.width = Math.min(20 + yesHover * 12, 100) + "%";
+        if (yesHover > 6) yesBtn.textContent = "Marry Me 💍Tasha 💖";
+      }
+      yesBtn.addEventListener("mouseenter", growLove);
+      yesBtn.addEventListener("touchstart", growLove);
+
+      // cats react
+      document.querySelectorAll(".cat").forEach((cat) => {
+        cat.addEventListener("click", () => {
+          cat.textContent = "😻💖";
+          setTimeout(() => (cat.textContent = "🐱💖"), 1000);
+        });
+      });
+
+      // YES click - Valentine package card
+      yesBtn.addEventListener("click", () => {
+        document.getElementById("kiss").play();
+        const body = document.body;
+        body.innerHTML = `
+  <div id="yesScreen">
+    <div class="yes-card">
+      <h1>Babe 🌹, You Said YES! 💖🎉</h1>
+      <p>I knew you’d say YES, my princess 😘💖… I love you so much 💌✨</p>
+    </div>
+  </div>`;
+
+        // spawn floating emojis
+        const emojis = ["💖", "💌", "🥰", "💘", "✨", "🐱", "🤗"];
+        function spawnEmoji() {
+          const e = document.createElement("div");
+          e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          e.style.position = "absolute";
+          e.style.left = Math.random() * 90 + "vw";
+          e.style.top = Math.random() * 90 + "vh";
+          e.style.fontSize = 20 + Math.random() * 30 + "px";
+          e.style.cursor = "pointer";
+          e.style.transition = "all 0.5s ease";
+          e.addEventListener("click", () => {
+            e.style.transform = "scale(1.5) rotate(360deg)";
+            setTimeout(() => e.remove(), 500);
+          });
+          document.body.appendChild(e);
+          setTimeout(() => e.remove(), 4000);
+        }
+        setInterval(spawnEmoji, 250);
+
+        // big rainbow confetti
+        confetti(400);
+
+        // silly love messages
+        const silly = ["😍💖", "🥰💌", "🐱🤗", "💞💘✨", "💓❤️💗"];
+        setInterval(() => {
+          const m = document.createElement("div");
+          m.className = "pop-love";
+          m.textContent = silly[Math.floor(Math.random() * silly.length)];
+          m.style.left = Math.random() * 80 + "vw";
+          m.style.top = Math.random() * 80 + "vh";
+          document.body.appendChild(m);
+          setTimeout(() => m.remove(), 3000);
+        }, 1500);
+      });
+
+      // confetti
+      function confetti(amount = 150) {
+        for (let i = 0; i < amount; i++) {
+          const c = document.createElement("div");
+          c.className = "confetti";
+          c.style.left = Math.random() * 100 + "vw";
+          c.style.background = `hsl(${Math.random() * 360},100%,60%)`;
+          c.style.animationDuration = Math.random() * 2 + 2 + "s";
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 4000);
+        }
+      }
+    </script>
+  </body>
+</html>
